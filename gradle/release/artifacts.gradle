@@ -131,7 +131,7 @@ tasks.register('verifyReleaseConfiguration') {
                 loaderCode: project.loader_code.toString(), javaVersion: project.java_version.toString(),
                 gradleJavaVersion: project.gradle_java_version.toString(),
                 curseForgeProjectId: project.curseforge_project_id.toString()]
-        def expected = [modVersion: '3.1.1.116051', modGroup: expectedMavenGroup,
+        def expected = [modVersion: '3.1.2.116051', modGroup: expectedMavenGroup,
                 minecraftVersion: '1.16.5', forgeVersion: '36.2.34',
                 forgeInstallerSha256: '53B73DBBCC486F38726E76CE923B13381044984C83C762847C7193340F97130F',
                 mappingChannel: 'official', mappingVersion: '1.16.5',
@@ -144,8 +144,8 @@ tasks.register('verifyReleaseConfiguration') {
 tasks.register('verifyReleaseDependencies') {
     group = 'verification'
     doLast {
-        def expected = [version: '4.1.0.116051', curseProjectId: '245586', curseFileId: '9080646',
-                sha256: 'CDF59D83F191C5FBCD8921228DB577066A63A8FEB25CA79DB4EAEEA32D32DB04']
+        def expected = [version: '4.1.7.116051', curseProjectId: '245586', curseFileId: '9929985',
+                sha256: '310022CCDA2C6A4D118F94C72838ACC8020C2F594F2E93754DC19D2644B8E9FC']
         if (configuredOreSpawnIdentity != expected) {
             throw new GradleException("Unexpected OreSpawn identity: ${configuredOreSpawnIdentity}")
         }
@@ -160,8 +160,8 @@ tasks.register('verifyReleaseDependencies') {
             if (metadataEntry == null) throw new GradleException('OreSpawn mod metadata is missing')
             String metadata = zip.getInputStream(metadataEntry).getText('UTF-8')
             if (!metadata.contains('modId="orespawn"')
-                    || !metadata.contains('version="4.1.0.116051"')
-                    || !metadata.contains('versionRange="[1.16.5,1.17)"')
+                    || !metadata.contains('version="4.1.7.116051"')
+                    || !metadata.contains('versionRange="[1.16.5]"')
                     || zip.getEntry('zone/moddev/mc/orespawn/api/OreSpawnApi.class') == null
                     || zip.getEntry('zone/moddev/mc/orespawn/api/client/WorldSettingsExtensionRegistry.class') == null) {
                 throw new GradleException('Expected Minecraft 1.16.5 OreSpawn 4.1 and its configuration-screen API')
@@ -256,7 +256,7 @@ tasks.register('verifyReleaseArtifacts') {
                 throw new GradleException('Release manifest contains the wrong identity')
             }
             String modsToml = zip.getInputStream(zip.getEntry('META-INF/mods.toml')).getText('UTF-8')
-            if (modsToml.contains('${') || !modsToml.contains('version="3.1.1.116051"')
+            if (modsToml.contains('${') || !modsToml.contains('version="3.1.2.116051"')
                     || !modsToml.contains('versionRange="[4.1.0.116051,5.0.0)"')
                     || !modsToml.contains('loaderVersion="[36,)"')
                     || !modsToml.contains('versionRange="[36,)"')

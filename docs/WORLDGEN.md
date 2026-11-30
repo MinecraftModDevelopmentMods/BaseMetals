@@ -2,7 +2,7 @@
 
 Base Metals requires OreSpawn `[4.1.0.116051,5.0.0)` and packages provider
 schema 3, revision 1 at `data/basemetals/orespawn/provider.json`. Builds and
-tests use the published OreSpawn `4.1.0.116051` release, CurseForge file `9080646`.
+tests use the published OreSpawn `4.1.7.116051` release, CurseForge file `9929985`.
 
 The provider declares ores only: it has no rocks, geomes, biome rules, terrain
 dimensions, formations, fluid deposits, vanilla suppression, or strata

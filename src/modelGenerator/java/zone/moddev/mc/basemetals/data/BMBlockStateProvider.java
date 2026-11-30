@@ -119,6 +119,9 @@ public final class BMBlockStateProvider {
             JsonObject face = new JsonObject();
             face.addProperty("texture", texture);
             face.addProperty("cullface", direction);
+            JsonArray uv = new JsonArray();
+            for (int value : new int[] {0, 0, 16, 16}) uv.add(value);
+            face.add("uv", uv);
             faces.add(direction, face);
         }
 

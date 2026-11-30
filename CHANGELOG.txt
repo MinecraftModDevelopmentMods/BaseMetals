@@ -1,3 +1,10 @@
+Base Metals 3.1.2.116051
+
+- Fixed flickering ore overlays and brought the vanilla bar connections across to 1.16.5.
+- Fixed floors and walls disappearing through the gaps in doors and trapdoors.
+- Bows, crossbows, shields and fishing rods now switch to their in-use models.
+- Builds and stack tests now use the published OreSpawn 4.1.7.116051.
+
 Base Metals 3.1.1.116051
 
 - Register the old-world hook through Forge's queued common setup, before any

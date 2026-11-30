@@ -17,8 +17,8 @@ Use Java 17 to run Gradle. ForgeGradle uses Java 25 for its Mavenizer; Minecraft
 and the mod run on Java 8. Development accepts newer Java 8 updates, while
 release auditing requires the pinned compiler in `gradle.properties`.
 
-The build resolves the published OreSpawn `4.1.0.116051` release through
-`curse.maven:mmd-orespawn-245586:9080646`. `verifyReleaseDependencies` checks
+The build resolves the published OreSpawn `4.1.7.116051` release through
+`curse.maven:mmd-orespawn-245586:9929985`. `verifyReleaseDependencies` checks
 its checksum, mod metadata and configuration-screen API. No local OreSpawn
 checkout is needed.
 
