@@ -165,6 +165,8 @@ class OreOverlayModelTest {
         JsonObject faces = element.getAsJsonObject("faces");
         assertEquals(6, faces.entrySet().size());
         for (Map.Entry<String, JsonElement> face : faces.entrySet()) {
+            JsonArray uv = face.getValue().getAsJsonObject().getAsJsonArray("uv");
+            assertEquals("[0,0,16,16]", uv.toString());
             assertEquals(texture, face.getValue().getAsJsonObject().get("texture").getAsString());
             assertEquals(face.getKey(), face.getValue().getAsJsonObject().get("cullface").getAsString());
         }

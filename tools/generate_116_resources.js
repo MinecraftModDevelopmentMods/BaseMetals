@@ -225,6 +225,9 @@ for (const file of filesUnder(legacyChests, '.json')) {
   writeJson(target, table);
 }
 
+require('./generate_bar_models')('basemetals', path.join(generated, 'assets/basemetals/blockstates'),
+  path.join(main, 'assets/basemetals/models/block'), 'block');
+
 // Each wall connection can now be absent, low or tall.
 for (const file of filesUnder(path.join(generated, 'assets', 'basemetals', 'blockstates'), '_wall.json')) {
   const name = path.basename(file, '.json');

@@ -20,7 +20,7 @@ class Native116ContractTest {
             properties.load(input);
         }
         String version = properties.getProperty("mod_version");
-        assertEquals("3.1.1.116051", version);
+        assertEquals("3.1.2.116051", version);
         assertTrue(source("src/main/resources/META-INF/mods.toml").contains("version=\"" + version + "\""));
         for (String sourceSet : new String[] {"integrationTest", "clientIntegrationTest"}) {
             assertTrue(source("src/" + sourceSet + "/resources/META-INF/mods.toml")
@@ -87,10 +87,10 @@ class Native116ContractTest {
         }
 
         assertEquals("release", properties.getProperty("orespawn_dependency_mode"));
-        assertEquals("4.1.0.116051", properties.getProperty("orespawn_version"));
+        assertEquals("4.1.7.116051", properties.getProperty("orespawn_version"));
         assertEquals("245586", properties.getProperty("orespawn_curse_project_id"));
-        assertEquals("9080646", properties.getProperty("orespawn_curse_file_id"));
-        assertEquals("CDF59D83F191C5FBCD8921228DB577066A63A8FEB25CA79DB4EAEEA32D32DB04",
+        assertEquals("9929985", properties.getProperty("orespawn_curse_file_id"));
+        assertEquals("310022CCDA2C6A4D118F94C72838ACC8020C2F594F2E93754DC19D2644B8E9FC",
                 properties.getProperty("orespawn_sha256"));
         assertTrue(source("build.gradle").contains("curse.maven:${orespawnModule}:${orespawn_curse_file_id}"));
         assertTrue(source("build.gradle").contains("zone.moddev.mc.orespawn:OreSpawn:${orespawn_version}"));
